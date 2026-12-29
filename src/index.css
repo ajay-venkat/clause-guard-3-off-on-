@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* ClauseGuard Core Colour Tokens */
+  --cg-bg: #0B0F1A;
+  --cg-surface: #121826;
+  --cg-raised: #1A2233;
+  --cg-border: #2A3448;
+  --cg-border-strong: #3B4863;
+  --cg-text: #F4F1EA;
+  --cg-muted: #A7AFC0;
+
+  /* Accent: Champagne Gold (primary actions & active states ONLY — never for status) */
+  --cg-accent: #D4AF6A;
+  --cg-accent-hover: #E0BE7D;
+  --cg-accent-soft: rgba(212, 175, 106, 0.14);
+  --cg-accent-border: rgba(212, 175, 106, 0.42);
+
+  /* Semantic Status Tokens (always paired with icon + text label) */
+  --cg-grounded: #3FBF8F;
+  --cg-grounded-soft: rgba(63, 191, 143, 0.12);
+  --cg-disputed: #E5A93D;
+  --cg-disputed-soft: rgba(229, 169, 61, 0.13);
+  --cg-refused: #E5636B;
+  --cg-refused-soft: rgba(229, 99, 107, 0.13);
+
+  /* High-contrast document viewer */
+  --cg-doc-bg: #0E1320;
+
+  /* 3D Debate Room avatar identity colours */
+  --cg-agent-drafter: #38BDF8;
+  --cg-agent-adversarial: #A78BFA;
+  --cg-agent-mediator: #D4AF6A;
+}
+
+@theme inline {
+  --color-cg-bg: var(--cg-bg);
+  --color-cg-surface: var(--cg-surface);
+  --color-cg-raised: var(--cg-raised);
+  --color-cg-border: var(--cg-border);
+  --color-cg-border-strong: var(--cg-border-strong);
+  --color-cg-text: var(--cg-text);
+  --color-cg-muted: var(--cg-muted);
+  --color-cg-accent: var(--cg-accent);
+  --color-cg-accent-hover: var(--cg-accent-hover);
+  --color-cg-grounded: var(--cg-grounded);
+  --color-cg-disputed: var(--cg-disputed);
+  --color-cg-refused: var(--cg-refused);
+  --color-cg-doc: var(--cg-doc-bg);
+  --color-cg-drafter: var(--cg-agent-drafter);
+  --color-cg-adversarial: var(--cg-agent-adversarial);
+  --color-cg-mediator: var(--cg-agent-mediator);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--cg-bg);
+    color: var(--cg-text);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--cg-bg);
+    color: var(--cg-text);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft depth shadows matching the navy/gold palette */
+.cg-shadow {
+  box-shadow: 0 12px 32px -12px rgba(4, 7, 15, 0.72), 0 0 0 1px rgba(42, 52, 72, 0.45);
+}
+
+.cg-gold-glow {
+  box-shadow: 0 0 22px -6px rgba(212, 175, 106, 0.28);
+}
+
+/* Custom subtle scrollbars for the 3-panel legal workspace */
+.workspace-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.workspace-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.workspace-scroll::-webkit-scrollbar-thumb {
+  background: rgba(167, 175, 192, 0.22);
+  border-radius: 999px;
+}
+
+.workspace-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 106, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

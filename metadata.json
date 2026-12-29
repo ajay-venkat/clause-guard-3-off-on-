@@ -1,0 +1,6 @@
+{
+  "name": "ClauseGuard",
+  "description": "Multi-agent legal contract review with hierarchical clause segmentation, hybrid retrieval, confidence gating, and post-hoc quote verification.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
